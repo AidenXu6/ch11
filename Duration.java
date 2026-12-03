@@ -1,5 +1,5 @@
 public class Duration {
-    private int hours, minutes, seconds;
+    private int hours, minutes, seconds, totalSeconds;
 
     public Duration(int Hours, int Minutes, int Seconds) {
         hours += minutes / 60;
@@ -8,20 +8,31 @@ public class Duration {
         seconds=seconds%60;
     }
 
-    public boolean equals(Duration other) {}
+    public boolean equals(Duration other) {
+		if (other.getTotalSeconds()==this.getTotalSeconds()){
+			return true;
+		}else{
+			return false;
+		}
+		}
 
     Duration(int totalSeconds) {
-        while (hours != 0) {
-            hours = hours - 1;
-            totalSeconds += 3600;
-        }
-        while (minutes != 0) {
-            minutes = minutes - 1;
-            totalSeconds += 60;
-        }
-        return totalSeconds;
+      hours=totalSeconds/3600;
+      minutes=totalSeconds%60/60;
+      seconds=totalSeconds%60;   
     }
-
+    
+    public void increment (int secs){
+		this.totalSeconds+=secs;
+		      hours=totalSeconds/3600;
+      minutes=totalSeconds%60/60;
+      seconds=totalSeconds%60; 
+	}
+	
+	Duration add(Duration other){
+	Duration added=new Duration(0,0,this.getTotalSeconds()+other.getTotalSeconds());
+	return added;
+	}
     public int getMinutes() {
         return minutes;
     }
@@ -32,8 +43,12 @@ public class Duration {
     public int getSeconds() {
         return seconds;
     }
+    
+        public int getTotalSeconds() {
+        return totalSeconds;
+    }
 
     public String toString() {
-        return "Floor " + current + " of " + top;
+      return hours+":"+minutes+":"+seconds;
     }
 }
